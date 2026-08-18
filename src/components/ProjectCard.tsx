@@ -10,7 +10,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className="group flex h-full flex-col rounded-lg border border-white/10 bg-white/[0.035] p-6 transition duration-200 hover:-translate-y-1 hover:border-white/25 hover:bg-white/[0.06]"
+      className="group flex h-full flex-col rounded-lg border border-blue-500/50 bg-white/7 p-6 transition duration-200 hover:-translate-y-1 hover:border-blue-500 hover:bg-blue-500/10"
     >
       <div className="mb-5 flex items-start justify-between gap-4">
         <div>

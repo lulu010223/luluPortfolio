@@ -89,6 +89,60 @@ function ProjectImageGallery({
   );
 }
 
+function VideoIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      className="h-3 w-4"
+      fill="none"
+      viewBox="0 0 24 18"
+      stroke="currentColor"
+      strokeWidth="2"
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M3.5 3h17A2.5 2.5 0 0 1 23 5.5v7A2.5 2.5 0 0 1 20.5 15h-17A2.5 2.5 0 0 1 1 12.5v-7A2.5 2.5 0 0 1 3.5 3Z"
+      />
+      <path
+        fill="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="m10 6.25 5.25 2.75L10 11.75v-5.5Z"
+      />
+    </svg>
+  );
+}
+
+function HyperlinkIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      className="h-4 w-4"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      strokeWidth="2"
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M13.5 10.5 10.5 13.5"
+      />
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M8.25 15.75 7.5 16.5a3.18 3.18 0 0 1-4.5-4.5l3-3a3.18 3.18 0 0 1 4.5 0"
+      />
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="m15.75 8.25.75-.75a3.18 3.18 0 0 1 4.5 4.5l-3 3a3.18 3.18 0 0 1-4.5 0"
+      />
+    </svg>
+  );
+}
+
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params;
   const project = getVisibleProjectBySlug(slug);
@@ -114,46 +168,48 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <h1 className="text-4xl font-semibold leading-tight text-white-500 sm:text-6xl">
             {project.title}
           </h1>
-          <p className="mt-6 text-xl leading-9 text-zinc-300">
+          <p className="mt-6 text-xl leading-9 text-zinc-500">
             {project.summary}
           </p>
         </div>
         <div className="mt-6 flex flex-rows gap-3 py-0">
           <Link
             href={project.githubUrl}
-            className="rounded-full bg-white px-10 py-3 text-center text-sm font-medium text-black transition hover:bg-zinc-200"
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-blue-500 px-6 py-3 text-center text-sm font-medium text-white transition hover:translate-y-1 hover:border-blue-500 hover:bg-blue-500/20"
           >
+            <HyperlinkIcon />
             GitHub
           </Link>
           {project.demoUrl ? (
             <Link
               href={project.demoUrl}
-              className="rounded-full bg-white px-10 py-3 text-center text-sm font-medium text-black transition hover:bg-zinc-200"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-blue-500 text-white px-6 py-3 text-center text-sm font-medium text-black transition hover:bg-blue-500/20 hover:border-blue-500 hover:translate-y-1"
             >
-              Demo
+              {project.demoType === "video" ? <VideoIcon /> : null}
+              {project.demoType === "video" ? "Demo Video" : "Demo"}
             </Link>
           ) : null}
         </div>
         <ProjectImageGallery images={project.images} />
 
-        <div className="mt-10 grid gap-5 lg:grid-cols-[1fr_320px]">
+        <div className="mt-10 grid gap-5 lg:grid-cols-[1fr_380px]">
           <div className="space-y-5">
             <DetailList title="Features" items={project.features} />
           </div>
           <aside className="h-fit rounded-lg border border-white/10 bg-white/[0.035] p-6">
             <h2 className="text-lg font-semibold text-white">프로젝트 정보</h2>
-            <dl className="mt-5 space-y-5 text-sm">
+            <dl className="mt-5 space-y-3 text-sm">
               <div>
                 <dt className="text-zinc-500">Role</dt>
-                <dd className="mt-1 text-zinc-200">{project.role}</dd>
+                <dd className="text-zinc-200">{project.role}</dd>
               </div>
               <div>
                 <dt className="text-zinc-500">Period</dt>
-                <dd className="mt-1 text-zinc-200">{project.period}</dd>
+                <dd className="text-zinc-200">{project.period}</dd>
               </div>
               <div>
                 <dt className="text-zinc-500">Tech Stack</dt>
-                <dd className="mt-3 flex flex-wrap gap-2">
+                <dd className="mt-1 flex flex-wrap gap-2">
                   {project.techStack.map((tech) => (
                     <Badge key={tech}>{tech}</Badge>
                   ))}

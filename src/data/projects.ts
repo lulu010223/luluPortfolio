@@ -14,6 +14,7 @@ export type Project = {
   features: string[];
   githubUrl: string;
   demoUrl: string;
+  demoType?: "video";
   visible: boolean;
 };
 
@@ -22,35 +23,33 @@ export const showAutoClicker =
 
 export const projects: Project[] = [
   {
-    title: "영화관 클라우드 플랫폼",
+    title: "영화관 클라우드 플랫폼 구축",
     slug: "movie-platform",
     period: "2025.02.07 - 2025.02.27",
     role: "IVS 라이브 서비스 구현, 발표 자료 제작 및 발표",
     summary:
-      "국내 최대 영화관 체인 CGV의 모바일, 웹 어플리케이션을 위한AWS 기반 클라우드 인프라 구축 프로젝트",
+      "국내 영화관 체인 CGV 모바일, 웹 어플리케이션을 위한 AWS 기반 클라우드 인프라 구축 프로젝트",
     techStack: [
       "AWS IVS",
-      "MediaConvert",
-      "MediaLive",
-      "MediaPackage",
-      "CloudFront",
-      "S3",
+      "AWS Media Services",
+      // "CloudFront",
+      // "S3",
       "Lambda",
       "DynamoDB",
       "EventBridge",
       "SNS",
+      "Kubernetes",
+      "Terraform",
       "API Gateway",
       "EKS",
       "ECR",
-      "Terraform",
       "Docker",
-      "Kubernetes",
       "Jenkins",
       "ArgoCD",
       "Karpenter",
-      "Prometheus",
-      "Grafana",
-      "Slack",
+      // "Prometheus",
+      // "Grafana",
+      // "Slack",
     ],
     images: [
       {
@@ -68,19 +67,20 @@ export const projects: Project[] = [
         title: "시사회 실시간 스트리밍",
         caption: [
           "시사회 현장을 온라인으로 송출하고 채팅형 양방향 소통을 제공",
-          "AWS Interactive Vedeo Service 기반 라이브 스트리밍 서비스",
+          "AWS Interactive Video Service 기반 라이브 스트리밍 서비스",
         ],
       },
     ],
     features: [
-      "AWS IVS 라이브 채널 기반 실시간 시사회 스트리밍 서비스 플로우 설계",
-      "API Gateway와 Lambda를 통해 관리자 입력 데이터를 DynamoDB에 저장하고 IVS 생성 Lambda로 연결",
-      "EventBridge를 활용해 시사회 알림 Lambda, 종료된 시사회 삭제 Lambda, SNS 이메일 발송 흐름 구성",
-      "시사회 종료 후 DynamoDB 백업 테이블에 스트리밍 데이터를 저장하는 운영 흐름",
-      "S3, DataSync, MediaConvert, MediaLive, MediaPackage, CloudFront 기반 광고 동기화 송출 구조 설계",
+      "AWS IVS 기반 라이브 스트리밍 서비스 플로우와 실시간 채팅 서비스 설계",
+      "Lambda 기반 서버리스 구조 설계 및 미디어 서비스 플로우 자동화",
+      "Jenkins, ArgoCD 기반 CI/CD 파이프라인과 연계한 미디어 서비스 배포 자동화",
+      "Terraform 기반 Infrastructure as Code(IaC)를 활용한 미디어 인프라 구축 협업",
+      "AWS EKS와 Karpenter를 활용한 컨테이너 기반 서비스 운영 및 오토스케일링 환경 구성",
     ],
     githubUrl: "https://github.com/orgs/low-cost-chill-guy",
     demoUrl: "https://www.youtube.com/watch?v=PFDu9vi0sTw",
+    demoType: "video",
     visible: true,
   },
   {
@@ -92,7 +92,7 @@ export const projects: Project[] = [
     techStack: ["React", "JavaScript", "HTML", "CSS", "AWS S3", "GitHub"],
     images: [
       {
-        src: "/project-images/zogakzip/mainpage.png",
+        src: "/project-images/zogakzip/z1.png",
         alt: "블로그형 웹 애플리케이션 메인 화면",
         title: "",
         caption: [
@@ -121,10 +121,10 @@ export const projects: Project[] = [
     role: "데이터 전처리 및 분석 기능 개발",
     summary:
       "Python을 활용해 식품 상품 데이터를 전처리하고, 검색·시각화·추천 기능을 구현한 데이터 분석 프로젝트입니다.",
-    techStack: ["Python", "NumPy", "Pandas", "CSV", "Data Visualization"],
+    techStack: ["Python", "NumPy", "Pandas", "Data Visualization"],
     images: [
       {
-        src: "/project-images/data-analytics/1.png",
+        src: "/project-images/data-analytics/f1.png",
         alt: "선택한 식품 상품의 영양 정보와 데이터 시각화 대시보드",
         title: "상품 영양 정보 대시보드",
         caption: [
@@ -133,7 +133,7 @@ export const projects: Project[] = [
         ],
       },
       {
-        src: "/project-images/data-analytics/2.png",
+        src: "/project-images/data-analytics/f2.png",
         alt: "식품 상품 목록과 감미료 정보 상세 화면",
         title: "상품 목록 및 감미료 상세 조회",
         caption: [
