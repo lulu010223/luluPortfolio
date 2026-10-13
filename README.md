@@ -1,6 +1,6 @@
 # 노현민 포트폴리오
 
-React, Next.js, TypeScript, Tailwind CSS 기반의 개인 포트폴리오 웹사이트입니다. 비전공에서 시작해 클라우드, 웹, 데이터 프로젝트를 직접 구현하며 성장한 신입 개발자의 방향성이 첫 화면에서 드러나도록 구성했습니다.
+React, Next.js, TypeScript, Tailwind CSS 기반의 개인 포트폴리오 웹사이트입니다. 
 
 ## 기술 스택
 
@@ -55,52 +55,30 @@ src/
 
 `slug` 값은 상세 페이지 경로에 사용됩니다. 예를 들어 `slug: "movie-platform"`이면 상세 페이지는 `/projects/movie-platform`입니다.
 
-## AutoClicker 숨김/노출 제어
+## 프로젝트 숨김/노출 제어
 
-AutoClicker 프로젝트는 기본적으로 공개 포트폴리오에 표시되지 않습니다. 목록과 상세 페이지 접근은 환경변수 `NEXT_PUBLIC_SHOW_AUTOCLICKER`로 제어합니다.
+특정 프로젝트의 공개 여부를 환경변수로 제어할 수 있도록 구현했습니다.
 
-```bash
-NEXT_PUBLIC_SHOW_AUTOCLICKER=true
-```
+- 환경변수 설정에 따라 Projects 목록 노출 여부를 제어합니다.
 
-동작 방식은 다음과 같습니다.
+- 비공개 상태에서는 해당 프로젝트의 상세 페이지 접근을 제한하고 404 처리합니다.
 
-- `NEXT_PUBLIC_SHOW_AUTOCLICKER=true`일 때만 Projects 목록에 표시됩니다.
-- `NEXT_PUBLIC_SHOW_AUTOCLICKER=true`일 때만 `/projects/autoclicker` 상세 페이지에 접근할 수 있습니다.
-- 값이 없거나 `false`이면 목록에서 숨겨지고 상세 페이지는 404 처리됩니다.
-- Production 배포에서는 기본적으로 `false`로 가정합니다.
+- Preview와 Production 환경을 분리하여 프로젝트별 공개 범위를 관리합니다.
 
-### Local 설정
+- Production 배포에서는 비공개 프로젝트가 노출되지 않도록 구성했습니다.
 
-로컬에서 AutoClicker를 확인하려면 프로젝트 루트에 `.env.local` 파일을 만들고 다음 값을 추가합니다.
+### Local 환경
 
-```bash
-NEXT_PUBLIC_SHOW_AUTOCLICKER=true
-```
+로컬 개발 환경에서는 환경변수 설정을 통해 비공개 프로젝트를 확인할 수 있습니다.
 
-숨기려면 값을 삭제하거나 `false`로 변경합니다.
+### Vercel Preview 환경
 
-```bash
-NEXT_PUBLIC_SHOW_AUTOCLICKER=false
-```
+Preview 환경에서는 필요한 경우 비공개 프로젝트를 확인할 수 있도록 환경변수를 별도로 설정합니다.
 
-### Vercel Preview 설정
+### Vercel Production 환경
 
-Vercel 대시보드에서 프로젝트를 선택한 뒤 `Settings` → `Environment Variables`로 이동합니다.
+Production 환경에서는 비공개 프로젝트가 목록 및 상세 페이지에 노출되지 않도록 설정합니다.
 
-- Key: `NEXT_PUBLIC_SHOW_AUTOCLICKER`
-- Value: `true`
-- Environment: `Preview`
-
-이렇게 설정하면 Preview 배포에서만 AutoClicker 프로젝트를 확인할 수 있습니다.
-
-### Vercel Production 설정
-
-Production에서는 값을 추가하지 않거나 `false`로 설정합니다.
-
-- Key: `NEXT_PUBLIC_SHOW_AUTOCLICKER`
-- Value: `false`
-- Environment: `Production`
 
 ## Vercel 배포 방법
 
@@ -108,9 +86,8 @@ Production에서는 값을 추가하지 않거나 `false`로 설정합니다.
 2. Vercel에서 `Add New Project`를 선택합니다.
 3. 해당 GitHub 저장소를 Import합니다.
 4. Framework Preset이 `Next.js`인지 확인합니다.
-5. Production 환경에서는 `NEXT_PUBLIC_SHOW_AUTOCLICKER`를 설정하지 않거나 `false`로 둡니다.
-6. Preview에서 AutoClicker를 확인하고 싶다면 Preview 환경에만 `NEXT_PUBLIC_SHOW_AUTOCLICKER=true`를 설정합니다.
-7. Deploy를 실행합니다.
+5. 필요한 환경변수를 Preview와 Production 환경에 맞게 설정합니다.
+6. Deploy를 실행합니다.
 
 ## 품질 확인
 
