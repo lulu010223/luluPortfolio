@@ -5,7 +5,7 @@ const navItems = [
   { href: "/#projects", label: "Projects" },
   { href: "/#skills", label: "Skills" },
   { href: "/#experience", label: "Experience" },
-  { href: "/#contact", label: "Contact" },
+  // { href: "/#contact", label: "Contact" },
 ];
 
 export function Header() {

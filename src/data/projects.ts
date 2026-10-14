@@ -5,6 +5,12 @@ export type Project = {
   period: string;
   role: string;
   techStack: string[];
+  showcase?: {
+    category: string;
+    imageLabel: string;
+    image?: { src: string; alt: string };
+    techStack: string[];
+  };
   images?: {
     src: string;
     alt: string;
@@ -25,6 +31,15 @@ export const projects: Project[] = [
   {
     title: "최적 OTT 구독 조합 추천 서비스 프로젝트",
     slug: "ott-optimizer",
+    showcase: {
+      category: "DATA & CLOUD",
+      imageLabel: "GCP / Data Analytics",
+      techStack: ["Python", "BigQuery", "Vertex AI", "GCP"],
+      image: {
+        src: "/project-images/ott-optimizer/추천 결과.png",
+        alt: "OTT 구독 조합 추천 결과 화면",
+      },
+    },
     period: "2026.08 - 현재",
     role: "개인 프로젝트",
     summary:
@@ -71,6 +86,15 @@ export const projects: Project[] = [
   {
     title: "영화관 클라우드 플랫폼 구축",
     slug: "movie-platform",
+    showcase: {
+      category: "CLOUD INFRASTRUCTURE",
+      imageLabel: "AWS / CLOUD ARCHITECTURE",
+      techStack: ["AWS IVS", "Terraform", "EKS", "ArgoCD"],
+      image: {
+        src: "/project-images/movie-platform/architecture.jpg",
+        alt: "영화관 클라우드 플랫폼의 AWS 인프라 아키텍처",
+      },
+    },
     period: "2025.02.07 - 2025.02.27",
     role: "IVS 라이브 서비스 구현, 발표 자료 제작 및 발표",
     summary:
@@ -133,6 +157,11 @@ export const projects: Project[] = [
   {
     title: "블로그형 웹 애플리케이션",
     slug: "blog-app",
+    showcase: {
+      category: "WEB APPLICATION",
+      imageLabel: "WEB APPLICATION",
+      techStack: ["React", "JavaScript", "AWS S3"],
+    },
     period: "2024.05 - 2024.09",
     role: "프론트엔드 개발",
     summary: "일상 공유를 위한 블로그형 웹 애플리케이션 개발 프로젝트",
@@ -173,6 +202,11 @@ export const projects: Project[] = [
   {
     title: "상품 데이터 분석 프로젝트",
     slug: "data-analysis",
+    showcase: {
+      category: "DATA ANALYSIS",
+      imageLabel: "Data Analytics",
+      techStack: ["Python", "NumPy", "Pandas"],
+    },
     period: "2023.03 - 2023.06",
     role: "데이터 전처리 및 분석 기능 개발",
     summary:
@@ -212,6 +246,11 @@ export const projects: Project[] = [
   {
     title: "개인 포트폴리오 웹사이트 제작 프로젝트",
     slug: "portfolio-page",
+    showcase: {
+      category: "WEB DEVELOPMENT",
+      imageLabel: "PERSONAL PORTFOLIO / HOME",
+      techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    },
     period: "2026.09",
     role: "개인 프로젝트",
     summary:
@@ -219,7 +258,7 @@ export const projects: Project[] = [
     techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     images: [
       {
-        src: "/project-images/portfolio-page/porfolio-home.png",
+        src: "/project-images/portfolio-page/portfolio-home.png",
         alt: "자기소개와 프로젝트 경험을 소개하는 개인 포트폴리오 메인 화면",
         title: "포트폴리오 메인 페이지",
         caption: [

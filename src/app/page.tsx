@@ -1,6 +1,7 @@
 import Link from "next/link";
+import { AboutOrbit } from "@/components/AboutOrbit";
 import { Header } from "@/components/Header";
-import { ProjectCard } from "@/components/ProjectCard";
+import { ProjectShowcase } from "@/components/ProjectShowcase";
 import { SectionHeading } from "@/components/SectionHeading";
 import { visibleProjects } from "@/data/projects";
 
@@ -118,27 +119,13 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="about" className="section-shell pt-24">
+      <section id="about" className="section-shell pt-24 [&_h2]:break-keep [&_p]:break-keep">
         <SectionHeading
           eyebrow="About"
           title="비즈니스 관점에서 출발해 구현과 배포까지 넓혀가고 있습니다."
-          description="경영학을 전공하며 문제를 구조화하는 관점을 익혔고, 전공특화소프트웨어 복수전공과 프로젝트 경험을 통해 웹 애플리케이션, 클라우드 인프라, 데이터 분석 영역으로 기술 역량을 확장했습니다."
+          description="경영학과 소프트웨어를 복수 전공하며 다수의 프로젝트 경험을 통해 데이터 분석, 웹 애플리케이션, 클라우드 인프라 영역으로 기술 역량을 확장했습니다."
         />
-        <div className="grid gap-4 md:grid-cols-3">
-          {[
-            "React 기반 웹 애플리케이션을 개발하며 컴포넌트 설계와 화면 구현 경험을 쌓았습니다.",
-            "AWS 기반 클라우드 인프라 프로젝트에서 서비스 분리, 배포 자동화, 확장성의 중요성을 배웠습니다.",
-            "Python 데이터 분석 프로젝트를 통해 전처리, 탐색, 시각화 결과를 사용자 기능으로 연결했습니다.",
-            "데이터 처리와 클라우드 역량을 결합하여 GCP 기반의 OTT 구독 조합 추천 시스템을 구현하였습니다. ",
-          ].map((text) => (
-            <div
-              key={text}
-              className="rounded-lg  bg-white/7 p-6 text-sm leading-7"
-            >
-              {text}
-            </div>
-          ))}
-        </div>
+        <AboutOrbit />
       </section>
 
       <section id="projects" className="section-shell py-24">
@@ -147,11 +134,7 @@ export default function Home() {
           title=""
           description="데이터에서 얻은 인사이트를 웹 서비스로 구현하고 클라우드에서 운영하기까지의 과정을 경험했습니다."
         />
-        <div className="grid gap-5 md:grid-cols-2">
-          {visibleProjects.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
-          ))}
-        </div>
+        <ProjectShowcase projects={visibleProjects} />
       </section>
 
       <section id="skills" className="section-shell py-24">
