@@ -60,7 +60,12 @@ const skills = {
     // "Tailwind CSS",
   ],
   "Cloud & DevOps": [
-    "AWS",
+    "AWS IVS",
+    "AWS DynamoDB",
+    "AWS EventBridge",
+    "AWS SNS",
+    "BigQuery",
+    "Vertex AI",
     "Docker",
     "Kubernetes",
     "Terraform",
@@ -139,7 +144,7 @@ export default function Home() {
         <SectionHeading
           eyebrow="Projects"
           title=""
-          description="클라우드, 웹, 데이터 프로젝트를 통해 낯선 기술을 학습하고 실제 동작하는 결과물로 만드는 과정을 경험했습니다."
+          description="데이터에서 얻은 인사이트를 웹 서비스로 구현하고 클라우드에서 운영하기까지의 과정을 경험했습니다."
         />
         <div className="grid gap-5 md:grid-cols-2">
           {visibleProjects.map((project) => (
@@ -195,7 +200,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="contact" className="section-shell py-24">
+      {/* <section id="contact" className="section-shell py-24">
         <SectionHeading
           eyebrow="Contact"
           title="함께 일하며 배우고 성장할 기회를 찾고 있습니다."
@@ -242,7 +247,7 @@ export default function Home() {
             </div>
           </Link>
         </div>
-      </section>
+      </section> */}
     </main>
   );
 }

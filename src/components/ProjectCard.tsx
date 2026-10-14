@@ -15,7 +15,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
       <div className="mb-5 flex items-start justify-between gap-4">
         <div>
           <p className="text-sm text-zinc-500">{project.period}</p>
-          <h3 className="mt-2 text-xl font-semibold text-white">
+          <h3 className="mt-2 break-keep text-xl font-semibold text-white">
             {project.title}
           </h3>
         </div>

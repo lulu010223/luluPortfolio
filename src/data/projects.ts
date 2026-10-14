@@ -23,6 +23,52 @@ export const showAutoClicker =
 
 export const projects: Project[] = [
   {
+    title: "최적 OTT 구독 조합 추천 서비스 프로젝트",
+    slug: "ott-optimizer",
+    period: "2026.08 - 현재",
+    role: "개인 프로젝트",
+    summary:
+      "사용자의 콘텐츠 취향과 예산을 분석하여 개인에게 적합한 OTT 구독 조합을 추천하는 의사결정 지원 서비스",
+    techStack: [
+      "Python",
+      "TMDB Open API",
+      "Google Cloud Storage",
+      "BigQuery",
+      "Vertex AI",
+      "GCP",
+    ],
+    images: [
+      {
+        src: "/project-images/ott-optimizer/사용자 정보 입력.png",
+        alt: "좋아하는 콘텐츠와 선호 장르, 구독 예산을 입력하는 OTT 추천 서비스 화면",
+        title: "사용자 취향 및 구독 정보 입력",
+        caption: [
+          "좋아하는 콘텐츠와 선호 장르를 선택하는 취향 입력 화면",
+          "월 구독 예산, 월평균 시청량, 현재 구독 중인 OTT 정보를 함께 입력",
+        ],
+      },
+      {
+        src: "/project-images/ott-optimizer/추천 결과.png",
+        alt: "추천 OTT 구독 조합과 예상 비용, 취향 분석을 보여주는 결과 화면",
+        title: "최적 OTT 구독 조합 추천 결과",
+        caption: [
+          "추천 OTT 조합과 월 예상 구독료, 절약 금액을 한눈에 확인하는 결과 화면",
+          "선호 장르 분석, 콘텐츠 커버리지와 취향 적합도, 플랫폼별 추천 콘텐츠 표시",
+        ],
+      },
+    ],
+    features: [
+      "TMDB Open API를 활용해 영화·TV 콘텐츠 및 OTT 제공 정보를 수집하고 provider별 데이터 커버리지 검증",
+      "대규모 콘텐츠 수집을 위한 연도·장르·페이지 기준 데이터 수집 파티션 전략 설계",
+      "콘텐츠·장르·키워드·OTT 제공 정보를 분석할 수 있도록 관계형 데이터 모델 설계",
+      "Python으로 수집·전처리한 데이터를 Google Cloud Storage에 저장하고 BigQuery와 연계한 데이터 분석 환경 구축",
+      "콘텐츠 취향과 플랫폼별 콘텐츠 구성·구독 비용을 함께 고려하는 최적 OTT 구독 조합 추천 기능 설계",
+    ],
+    githubUrl: "https://github.com/lulu010223/ott-subscription-optimizer",
+    demoUrl: "",
+    visible: true,
+  },
+  {
     title: "영화관 클라우드 플랫폼 구축",
     slug: "movie-platform",
     period: "2025.02.07 - 2025.02.27",
@@ -83,6 +129,7 @@ export const projects: Project[] = [
     demoType: "video",
     visible: true,
   },
+
   {
     title: "블로그형 웹 애플리케이션",
     slug: "blog-app",
@@ -99,6 +146,15 @@ export const projects: Project[] = [
           "그룹 단위로 추억을 모아 관리하는 블로그형 웹 애플리케이션",
           "최신순·게시글 많은순·공감순·획득 배지순 정렬 지원",
           "그룹명 검색, 공감 보내기, 그룹별 추억 목록 조회 흐름을 중심으로 화면 구성",
+        ],
+      },
+      {
+        src: "/project-images/zogakzip/z2.png",
+        alt: "블로그 포스팅 상세페이지",
+        title: "",
+        caption: [
+          "포스팅 생성, 수정, 삭제 기능을 포함한 상세 페이지",
+          "댓글 달기, 수정, 삭제 기능을 통한 양방향 소통 지원",
         ],
       },
     ],
@@ -120,7 +176,7 @@ export const projects: Project[] = [
     period: "2023.03 - 2023.06",
     role: "데이터 전처리 및 분석 기능 개발",
     summary:
-      "Python을 활용해 식품 상품 데이터를 전처리하고, 검색·시각화·추천 기능을 구현한 데이터 분석 프로젝트입니다.",
+      "Python을 활용해 식품 상품 데이터를 전처리하고, 검색·시각화·추천 기능을 구현한 데이터 분석 프로젝트",
     techStack: ["Python", "NumPy", "Pandas", "Data Visualization"],
     images: [
       {
@@ -151,6 +207,45 @@ export const projects: Project[] = [
     ],
     githubUrl: "https://github.com/lulu010223/food_data",
     demoUrl: "https://lulu010223.github.io/food_data/",
+    visible: true,
+  },
+  {
+    title: "개인 포트폴리오 웹사이트 제작 프로젝트",
+    slug: "portfolio-page",
+    period: "2026.09",
+    role: "개인 프로젝트",
+    summary:
+      "클라우드·웹·데이터 프로젝트 경험과 기술 역량을 소개하는 개인 포트폴리오 웹사이트",
+    techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    images: [
+      {
+        src: "/project-images/portfolio-page/porfolio-home.png",
+        alt: "자기소개와 프로젝트 경험을 소개하는 개인 포트폴리오 메인 화면",
+        title: "포트폴리오 메인 페이지",
+        caption: [
+          "자기소개와 클라우드·웹·데이터 분야의 프로젝트 경험 및 기술 역량 소개",
+          "상단 메뉴를 통해 About, Projects, Skills, Experience, Contact 섹션으로 이동",
+        ],
+      },
+      {
+        src: "/project-images/portfolio-page/portfolio-projectdetails.png",
+        alt: "프로젝트 개요와 기능별 이미지, 외부 링크를 제공하는 상세 화면",
+        title: "프로젝트 상세 페이지",
+        caption: [
+          "프로젝트 개요와 주요 기능을 이미지·캡션으로 소개",
+          "GitHub 및 데모 링크를 연결하고 담당 역할, 진행 기간, 기술 스택을 제공",
+        ],
+      },
+    ],
+    features: [
+      "Next.js App Router를 활용해 프로젝트 목록 및 동적 상세 페이지 구현",
+      "재사용 가능한 React 컴포넌트와 TypeScript 기반 프로젝트 데이터 구조 설계",
+      "환경변수와 배포 환경에 따라 특정 프로젝트의 노출 및 상세 페이지 접근 제어",
+      "GitHub 및 프로젝트 데모 등 외부 링크를 연결해 프로젝트 접근성 강화",
+      "Netlify를 활용해 웹사이트를 배포하고 콘텐츠 변경 사항을 지속적으로 반영",
+    ],
+    githubUrl: "https://github.com/lulu010223/luluPortfolio",
+    demoUrl: "https://iamlulu.netlify.app/",
     visible: true,
   },
   {

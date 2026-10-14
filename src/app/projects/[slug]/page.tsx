@@ -165,7 +165,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <p className="mb-4 text-sm text-blue-500 font-medium uppercase tracking-[0.24em]">
             {project.period}
           </p>
-          <h1 className="text-4xl font-semibold leading-tight text-white-500 sm:text-6xl">
+          <h1 className="break-keep text-4xl font-semibold leading-tight text-white-500 sm:text-6xl">
             {project.title}
           </h1>
           <p className="mt-6 text-xl leading-9 text-zinc-500">
