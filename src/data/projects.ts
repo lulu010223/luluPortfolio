@@ -54,7 +54,7 @@ export const projects: Project[] = [
     ],
     images: [
       {
-        src: "/project-images/ott-optimizer/사용자 정보 입력.png",
+        src: "/project-images/ott-optimizer/user-info.png",
         alt: "좋아하는 콘텐츠와 선호 장르, 구독 예산을 입력하는 OTT 추천 서비스 화면",
         title: "사용자 취향 및 구독 정보 입력",
         caption: [
@@ -63,7 +63,7 @@ export const projects: Project[] = [
         ],
       },
       {
-        src: "/project-images/ott-optimizer/추천 결과.png",
+        src: "/project-images/ott-optimizer/recommendation.png",
         alt: "추천 OTT 구독 조합과 예상 비용, 취향 분석을 보여주는 결과 화면",
         title: "최적 OTT 구독 조합 추천 결과",
         caption: [

@@ -84,9 +84,14 @@ const experiences = [
     description: "경영학 전공, 전공특화소프트웨어 복수전공",
   },
   {
+    title: "최적 OTT 구독 조합 추천 서비스 프로젝트",
+    period: "2026.08 - 현재",
+    description: "AWS 기반 영화관 서비스 인프라 설계 및 구축",
+  },
+  {
     title: "CJ 올리브 네트웍스 클라우드 기반 인프라 프로젝트",
     period: "2024.12 - 2025.02",
-    description: "AWS 기반 영화관 서비스 인프라 설계 및 구축",
+    description: "사용자의 취향 분석 결과 기반 OTT 추천 서비스 설계 및 구축",
   },
   {
     title: "코드잇 부스트 블로그형 웹 애플리케이션 개발",
@@ -119,7 +124,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="about" className="section-shell pt-24 [&_h2]:break-keep [&_p]:break-keep">
+      <section
+        id="about"
+        className="section-shell pt-24 [&_h2]:break-keep [&_p]:break-keep"
+      >
         <SectionHeading
           eyebrow="About"
           title="비즈니스 관점에서 출발해 구현과 배포까지 넓혀가고 있습니다."
@@ -184,7 +192,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* <section id="contact" className="section-shell py-24">
+      <section id="contact" className="section-shell py-24">
         <SectionHeading
           eyebrow="Contact"
           title="함께 일하며 배우고 성장할 기회를 찾고 있습니다."
@@ -231,7 +239,7 @@ export default function Home() {
             </div>
           </Link>
         </div>
-      </section> */}
+      </section>
     </main>
   );
 }
