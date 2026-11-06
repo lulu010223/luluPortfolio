@@ -36,7 +36,7 @@ export const projects: Project[] = [
       imageLabel: "GCP / Data Analytics",
       techStack: ["Python", "BigQuery", "Vertex AI", "GCP"],
       image: {
-        src: "/project-images/ott-optimizer/추천 결과.png",
+        src: "/project-images/ott-optimizer/recommendation.png",
         alt: "OTT 구독 조합 추천 결과 화면",
       },
     },
