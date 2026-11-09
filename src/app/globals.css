@@ -73,9 +73,8 @@ body {
 }
 
 .contact-card-link:hover {
-  border-color: rgba(59, 130, 246, 0.9);
-  background: rgba(59, 130, 246, 0.1);
-  transform: translateY(-2px);
+  transform: translate(3px, -3px);
+  background-color: #252d3e;
 }
 
 .contact-icon {

@@ -175,7 +175,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <div className="mt-6 flex flex-rows gap-3 py-0">
           <Link
             href={project.githubUrl}
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-blue-500 px-6 py-3 text-center text-sm font-medium text-white transition hover:translate-y-1 hover:border-blue-500 hover:bg-blue-500/20"
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-blue-500 px-6 py-3 text-center text-sm font-medium text-white transition hover:translate-x-[3px] hover:-translate-y-[3px] hover:bg-[#252d3e]"
           >
             <HyperlinkIcon />
             GitHub
@@ -183,7 +183,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           {project.demoUrl ? (
             <Link
               href={project.demoUrl}
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-blue-500 text-white px-6 py-3 text-center text-sm font-medium text-black transition hover:bg-blue-500/20 hover:border-blue-500 hover:translate-y-1"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-blue-500 text-white px-6 py-3 text-center text-sm font-medium text-black transition hover:bg-blue-500/20 hover:translate-x-[3px] hover:-translate-y-[3px] hover:bg-[#252d3e]"
             >
               {project.demoType === "video" ? <VideoIcon /> : null}
               {project.demoType === "video" ? "Demo Video" : "Demo"}

@@ -72,19 +72,22 @@
 .more {
   display: inline-flex;
   align-items: center;
-  gap: 24px;
-  padding: 12px 0;
+  margin-top: 15px;
+  gap: 24px 13px;
+  padding: 8px 15px;
   color: #f3f5fa;
   text-decoration: none;
-  border-bottom: 1px solid #7da5ff;
+  border: 1px solid #7da5ff;
+  border-radius: 20px;
   font-size: 14px;
 }
 .more span {
   color: #7da5ff;
   transition: transform 0.2s;
 }
-.more:hover span {
+.more:hover {
   transform: translate(3px, -3px);
+  background-color: #252d3e;
 }
 .picture:focus-visible,
 .more:focus-visible {
