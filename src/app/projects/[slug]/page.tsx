@@ -185,8 +185,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               href={project.demoUrl}
               className="inline-flex items-center justify-center gap-2 rounded-full border border-blue-500 text-white px-6 py-3 text-center text-sm font-medium text-black transition hover:bg-blue-500/20 hover:translate-x-[3px] hover:-translate-y-[3px] hover:bg-[#252d3e]"
             >
-              {project.demoType === "video" ? <VideoIcon /> : null}
-              {project.demoType === "video" ? "Demo Video" : "Demo"}
+              {project.demoType === "video" ? <VideoIcon /> : <HyperlinkIcon />}
+              {project.demoType === "video" ? "Demo Video" : "Web Demo"}
             </Link>
           ) : null}
         </div>
