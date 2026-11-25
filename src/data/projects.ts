@@ -16,6 +16,15 @@ export type Project = {
     alt: string;
     title: string;
     caption: string[];
+    zoom?: { width: number; height: number };
+  }[];
+  architecture?: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+    title: string;
+    description: string;
   }[];
   features: string[];
   githubUrl: string;
@@ -96,7 +105,7 @@ export const projects: Project[] = [
       },
     },
     period: "2025.02.07 - 2025.02.27",
-    role: "IVS 라이브 서비스 구현, 발표 자료 제작 및 발표",
+    role: "IVS 라이브 서비스 및 자동화 구현, 발표 자료 제작 및 발표",
     summary:
       "국내 영화관 체인 CGV 모바일, 웹 어플리케이션을 위한 AWS 기반 클라우드 인프라 구축 프로젝트",
     techStack: [
@@ -140,7 +149,30 @@ export const projects: Project[] = [
           "AWS Interactive Video Service 기반 라이브 스트리밍 서비스",
         ],
       },
+      {
+        src: "/project-images/movie-platform/architecture.jpg",
+        zoom: { width: 1916, height: 1242 },
+        alt: "EKS 운영 환경, Jenkins · ArgoCD 배포 경로, AWS 미디어 서비스를 포함한 팀 프로젝트 전체 구성도",
+        title: "전체 AWS 아키텍처",
+        caption: [
+          "EKS 기반 서비스 운영 환경",
+          "Jenkins·ArgoCD 배포 파이프라인",
+          "AWS 미디어 서비스를 활용한 광고 송출과 라이브 스트리밍",
+        ],
+      },
+      {
+        src: "/project-images/movie-platform/4.png",
+        zoom: { width: 2080, height: 1170 },
+        alt: "시사회 등록 후 IVS 생성, 알림 발송, 종료 데이터 백업으로 나뉘는 자동화 흐름",
+        title: "시사회 라이브스트리밍 운영 자동화",
+        caption: [
+          "시사회가 등록되면 Lambda가 AWS IVS 라이브 채널을 생성",
+          "EventBridge와 Lambda는 SNS 이메일 알림을 발송",
+          "종료된 시사회 데이터는 DynamoDB 백업 테이블에 보관",
+        ],
+      },
     ],
+
     features: [
       "AWS IVS 기반 라이브 스트리밍 서비스 플로우와 실시간 채팅 서비스 설계",
       "Lambda 기반 서버리스 구조 설계 및 미디어 서비스 플로우 자동화",
